@@ -1,0 +1,267 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Viaje a República Dominicana</title>
+<style>
+body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background-color:#f8f9fa; margin:0; color:#333; }
+header { background-color:#2c3e50; color:white; padding:15px 30px; text-align:center; font-size:24px; }
+nav { display:flex; background-color:#34495e; }
+nav button { flex:1; padding:12px; border:none; background-color:#34495e; color:white; cursor:pointer; font-size:16px; }
+nav button:hover, nav button.active { background-color:#2c3e50; }
+section { display:none; padding:20px 30px; background-color:#ffffff; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+section.active { display:block; }
+table { width:100%; border-collapse:collapse; margin-top:20px; background:white; box-shadow:0 2px 5px rgba(0,0,0,0.1); border-radius:8px; overflow:hidden; }
+th, td { padding:12px; text-align:center; border:1px solid #dee2e6; }
+th { background-color:#2c3e50; color:white; }
+tfoot th { background-color:#34495e; color:white; font-size:16px; }
+.btn { margin-top:15px; padding:10px 20px; color:white; border:none; border-radius:6px; cursor:pointer; font-size:16px; display:inline-block; margin-right:10px; font-weight:bold; }
+#guardarBtn { background-color:#28a745; }
+#guardarBtn:hover { background-color:#218838; }
+#vaciarBtn { background-color:#dc3545; }
+#vaciarBtn:hover { background-color:#c82333; }
+.ruta strong { display:block; margin-top:15px; color:#2c3e50; font-size:20px; }
+
+/* Botón Google Maps */
+.btn-maps { display:inline-block; margin-top:10px; padding:8px 16px; background-color:#2c3e50; color:white; text-decoration:none; border-radius:4px; font-weight:bold; }
+.btn-maps:hover { background-color:#34495e; }
+
+/* Accordion */
+.accordion-btn {
+    background-color:#2c3e50;
+    color:white;
+    cursor:pointer;
+    padding:12px 20px;
+    width:100%;
+    text-align:left;
+    border:none;
+    outline:none;
+    font-size:16px;
+    border-radius:6px;
+    margin-top:10px;
+    transition: background-color 0.3s ease;
+}
+.accordion-btn:hover { background-color:#34495e; }
+.accordion-content {
+    padding:0 20px;
+    display:none;
+    overflow:hidden;
+    background-color:#f8f9fa;
+    border-left:3px solid #2c3e50;
+    border-right:3px solid #2c3e50;
+    border-bottom:3px solid #2c3e50;
+    border-radius:0 0 6px 6px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<header>Viaje a República Dominicana</header>
+
+<nav>
+    <button class="tab-btn active" data-tab="pagos">BOLETOS</button>
+    <button class="tab-btn" data-tab="ruta">VUELOS Y RUTA DEL VIAJE</button>
+    <button class="tab-btn" data-tab="hospedajes">HOSPEDAJES Y ACTIVIDADES</button>
+</nav>
+
+<!-- SECCIÓN BOLETOS -->
+<section id="pagos" class="active">
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>1er Pago</th>
+                <th>2do Pago</th>
+                <th>3er Pago</th>
+                <th>PAGADO</th>
+                <th>POR PAGAR</th>
+            </tr>
+        </thead>
+        <tbody id="tablaPagos"></tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4">TOTAL GENERAL</th>
+                <th id="totalPagado">0</th>
+                <th id="restante">36646</th>
+            </tr>
+        </tfoot>
+    </table>
+    <button class="btn" id="guardarBtn">Guardar información</button>
+    <button class="btn" id="vaciarBtn">Vaciar tabla</button>
+</section>
+
+<!-- SECCIÓN VUELOS Y RUTA DEL VIAJE -->
+<section id="ruta">
+    <div class="ruta">
+        <strong>Itinerario General:</strong>
+        <p>MÉXICO ➝ SANTO DOMINGO ➝ PUERTO PLATA ➝ SAN JUAN ➝ PUERTO PLATA ➝ 
+        SANTO DOMINGO ➝ ISLA SAONA ➝ PUNTA CANA ➝ SANTO DOMINGO ➝ MÉXICO</p>
+
+        <!-- ACCORDION VUELOS -->
+        <div class="accordion">
+            <button class="accordion-btn">✈️ Vuelo de Ida – México ➝ Santo Domingo</button>
+            <div class="accordion-content">
+                <table>
+                    <tbody>
+                        <tr><td><strong>Fecha</strong></td><td>Sábado 13 de diciembre 2025</td></tr>
+                        <tr><td><strong>Vuelo</strong></td><td>Aeroméxico AM 0654</td></tr>
+                        <tr><td><strong>Salida</strong></td><td>01:00 hrs – Ciudad de México (Terminal 2)</td></tr>
+                        <tr><td><strong>Llegada</strong></td><td>07:23 hrs – Santo Domingo, República Dominicana</td></tr>
+                        <tr><td><strong>Duración</strong></td><td>4h 23m</td></tr>
+                        <tr><td><strong>Cabina</strong></td><td>Turista | Estado: Confirmado</td></tr>
+                        <tr>
+                            <td><strong>Pasajeros</strong></td>
+                            <td>Raul Maximiliano Silva Espinoza, Alejandro Reyes Espinosa, 
+                                Brenda Audelo Garcia, Gizeh Audelo Garcia, 
+                                Marisol Garrido Miranda, Brenda Paola Tellez Espinosa</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="accordion-btn">✈️ Vuelo de Regreso – Santo Domingo ➝ México</button>
+            <div class="accordion-content">
+                <table>
+                    <tbody>
+                        <tr><td><strong>Fecha</strong></td><td>Sábado 20 de diciembre 2025</td></tr>
+                        <tr><td><strong>Vuelo</strong></td><td>Aeroméxico AM 0655</td></tr>
+                        <tr><td><strong>Salida</strong></td><td>11:01 hrs – Santo Domingo, República Dominicana</td></tr>
+                        <tr><td><strong>Llegada</strong></td><td>14:10 hrs – Ciudad de México (Terminal 2)</td></tr>
+                        <tr><td><strong>Duración</strong></td><td>5h 09m</td></tr>
+                        <tr><td><strong>Avión</strong></td><td>Boeing 737 MAX</td></tr>
+                        <tr><td><strong>Cabina</strong></td><td>Turista | Estado: Confirmado</td></tr>
+                        <tr>
+                            <td><strong>Pasajeros</strong></td>
+                            <td>Raul Maximiliano Silva Espinoza, Alejandro Reyes Espinosa, 
+                                Brenda Audelo Garcia, Gizeh Audelo Garcia, 
+                                Marisol Garrido Miranda, Brenda Paola Tellez Espinosa</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN HOSPEDAJES Y ACTIVIDADES -->
+<section id="hospedajes">
+    <div class="ruta">
+        <strong>Hospedajes:</strong>
+
+        <!-- ACCORDION HOTELES -->
+        <div class="accordion">
+            <button class="accordion-btn">🏨 Riu Republica – Adults Only | All Inclusive (Punta Cana)</button>
+            <div class="accordion-content">
+                <p><strong>Dirección:</strong> Carretera El Macao, Arena Gorda, 23000 Punta Cana, RD</p>
+                <p><strong>Precio:</strong> USD 2,553.12</p>
+                <p><strong>Check-in:</strong> 15 Dic 2025, 15:00 hrs</p>
+                <p><strong>Check-out:</strong> 18 Dic 2025, 12:00 hrs</p>
+                <p><strong>Habitaciones:</strong> 2 unidades – 7 personas</p>
+                <p><strong>Tipo de camas:</strong> Doble: 2 matrimoniales / 1 King | Triple: 2 matrimoniales / 1 King + sofá cama</p>
+                <a href="https://www.google.com/maps/place/Hotel+Riu+Republica/@18.7329398,-68.478205,17z/data=!4m9!3m8!1s0x8ea8ebca7b46ad13:0x90153c634637875f!5m2!4m1!1i2!8m2!3d18.7329398!4d-68.4756301!16s%2Fg%2F11cjh_0pp_?entry=ttu&g_ep=EgoyMDI1MDgxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn-maps">Ver en Google Maps</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+// ======= Pestañas =======
+const tabButtons = document.querySelectorAll('.tab-btn');
+tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelector('.tab-btn.active').classList.remove('active');
+        btn.classList.add('active');
+        document.querySelector('section.active').classList.remove('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+});
+
+// ======= BOLETOS =======
+const totalPorPersona = 6107;
+const totalGeneral = 36646;
+const nombres = ["MAX","CHATO","PAO","MARISOL","GIZEH","BRENDA"];
+let pagos = JSON.parse(localStorage.getItem('pagos')) || [];
+if(pagos.length === 0){
+    nombres.forEach(nombre => pagos.push({nombre, pago1:0, pago2:0, pago3:0}));
+}
+function crearTabla(){
+    const tbody = document.getElementById("tablaPagos");
+    tbody.innerHTML = "";
+    pagos.forEach((persona,index)=>{
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+            <td>${persona.nombre}</td>
+            <td contenteditable="true" data-index="${index}" data-pago="pago1">${persona.pago1||''}</td>
+            <td contenteditable="true" data-index="${index}" data-pago="pago2">${persona.pago2||''}</td>
+            <td contenteditable="true" data-index="${index}" data-pago="pago3">${persona.pago3||''}</td>
+            <td class="pagado"></td>
+            <td class="porPagar"></td>
+        `;
+        tbody.appendChild(fila);
+    });
+}
+function recalcularTotales(){
+    let totalPagado = 0;
+    document.querySelectorAll("#tablaPagos tr").forEach((fila,index)=>{
+        const p = pagos[index];
+        const pagado = p.pago1+p.pago2+p.pago3;
+        const porPagar = totalPorPersona - pagado;
+        fila.querySelector(".pagado").textContent = pagado;
+        fila.querySelector(".porPagar").textContent = porPagar;
+        totalPagado += pagado;
+    });
+    document.getElementById("totalPagado").textContent = totalPagado;
+    document.getElementById("restante").textContent = totalGeneral - totalPagado;
+    localStorage.setItem('pagos',JSON.stringify(pagos));
+}
+function inicializarEventos(){
+    document.querySelectorAll('td[contenteditable="true"]').forEach(td=>{
+        td.addEventListener('input',()=>{
+            const index = td.getAttribute("data-index");
+            const pago = td.getAttribute("data-pago");
+            let valor = parseInt(td.textContent.replace(/\s/g,'')) || 0;
+            pagos[index][pago]=valor;
+            td.textContent = valor===0?'':valor;
+            recalcularTotales();
+        });
+        td.addEventListener('keydown',(e)=>{
+            const row=td.parentElement;
+            const cellIndex=Array.from(row.children).indexOf(td);
+            const rowIndex=Array.from(row.parentElement.children).indexOf(row);
+            if(e.key==="ArrowRight"){ e.preventDefault(); if(cellIndex+1<row.children.length-2) row.children[cellIndex+1].focus();}
+            else if(e.key==="ArrowLeft"){ e.preventDefault(); if(cellIndex-1>0) row.children[cellIndex-1].focus();}
+            else if(e.key==="ArrowDown"){ e.preventDefault(); if(rowIndex+1<row.parentElement.children.length) row.parentElement.children[rowIndex+1].children[cellIndex].focus();}
+            else if(e.key==="ArrowUp"){ e.preventDefault(); if(rowIndex-1>=0) row.parentElement.children[rowIndex-1].children[cellIndex].focus();}
+        });
+        td.addEventListener('click',()=>{ if(td.textContent==='0') td.textContent=''; });
+    });
+}
+crearTabla();
+recalcularTotales();
+inicializarEventos();
+document.getElementById("guardarBtn").addEventListener("click",()=>{
+    localStorage.setItem('pagos',JSON.stringify(pagos));
+    alert("Información guardada correctamente!");
+});
+document.getElementById("vaciarBtn").addEventListener("click",()=>{
+    pagos = pagos.map(p=>({nombre:p.nombre, pago1:0, pago2:0, pago3:0}));
+    crearTabla();
+    recalcularTotales();
+    inicializarEventos();
+});
+
+// ====== ACCORDION ======
+const accordions = document.querySelectorAll('.accordion-btn');
+accordions.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const isOpen = content.style.display === "block";
+        content.style.display = isOpen ? "none" : "block";
+    });
+});
+</script>
+
+</body>
+</html>
